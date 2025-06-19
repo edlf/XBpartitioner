@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hpp;hxx;inl</Extensions>
+    </Filter>
+    <Filter Include="Header Files\Fonts">
+      <UniqueIdentifier>{2C1F5E7A-8D3B-4E6A-9B1C-5F4A3D2E1B07}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\background.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\layout.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\partition.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\partition_format.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\partition_status.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\typed_number.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\fatx_check_report.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\partition_table_changes.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\filesystem_cache.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\settings.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\partition_table_session.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\dialog_presenter.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\menu_runner.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\fatx_check.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\fatx_format.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\fatx_resize.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\rxdk_compat.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\stdafx.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\themes.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\ui.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\table_writer.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\startup_checks.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\app_disk.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\partition_editor_screen.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\fsck_workflow.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\disk_partition_device.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\info_screens.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\gamepad_input.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\usb_keyboard.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\drive_selection.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\hdd_access.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\partition_table_store.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\main_screen.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\app_menus.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\number_pad.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\app_settings.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\selection_slide.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\app_windows.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\XBpartitioner.cpp"><Filter>Source Files</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\app_internal.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\background.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\font_table.h"><Filter>Header Files\Fonts</Filter></ClInclude>
+    <ClInclude Include="src\font_table_720.h"><Filter>Header Files\Fonts</Filter></ClInclude>
+    <ClInclude Include="src\font_text.h"><Filter>Header Files\Fonts</Filter></ClInclude>
+    <ClInclude Include="src\font_text_720.h"><Filter>Header Files\Fonts</Filter></ClInclude>
+    <ClInclude Include="src\font_title.h"><Filter>Header Files\Fonts</Filter></ClInclude>
+    <ClInclude Include="src\font_title_720.h"><Filter>Header Files\Fonts</Filter></ClInclude>
+    <ClInclude Include="src\layout.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\partition.hpp"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\partition_format.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\partition_status.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\typed_number.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\fatx_check_report.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\partition_table_changes.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\filesystem_cache.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\settings.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\partition_table_session.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\dialog_presenter.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\menu_runner.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\main_screen.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\number_pad.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\partition_editor_screen.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\fsck_workflow.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\info_screens.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\table_writer.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\startup_checks.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\disk_partition_device.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\selection_slide.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\array_length.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\gamepad_input.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\usb_keyboard.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\drive_selection.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\hdd_access.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\partition_table_store.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\partition_set.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\partition_usage.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\fatx_check.hpp"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\fatx_resize.hpp"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\stdafx.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\themes.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\Undocumented.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\ui.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\winioctl.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\xbpartitioner.h"><Filter>Header Files</Filter></ClInclude>
+  </ItemGroup>
+</Project>

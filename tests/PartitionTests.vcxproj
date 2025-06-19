@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{6E0B6F4A-3C1D-4B8E-9A52-7F1D2C3B4A51}</ProjectGuid>
+    <RootNamespace>PartitionTests</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(MSBuildThisFileDirectory)build\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)build\$(Configuration)\obj\</IntDir>
+    <TargetName>partition_tests</TargetName>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\src;$(MSBuildThisFileDirectory)..\tools\fatxtool;$(MSBuildThisFileDirectory)..\tools\fatxgui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="partition_tests.cpp" />
+    <ClCompile Include="fatx_tests.cpp" />
+    <ClCompile Include="fatx_large_volume_tests.cpp" />
+    <ClCompile Include="fatx_resize_tests.cpp" />
+    <ClCompile Include="fatx_recluster_tests.cpp" />
+    <ClCompile Include="fatx_trim_tests.cpp" />
+    <ClCompile Include="pc_disk_tests.cpp" />
+    <ClCompile Include="fatx_format_tests.cpp" />
+    <ClCompile Include="partition_format_tests.cpp" />
+    <ClCompile Include="partition_set_tests.cpp" />
+    <ClCompile Include="drive_selection_tests.cpp" />
+    <ClCompile Include="partition_table_changes_tests.cpp" />
+    <ClCompile Include="filesystem_cache_tests.cpp" />
+    <ClCompile Include="settings_tests.cpp" />
+    <ClCompile Include="partition_table_session_tests.cpp" />
+    <ClCompile Include="partition_status_tests.cpp" />
+    <ClCompile Include="typed_number_tests.cpp" />
+    <ClCompile Include="fatx_check_report_tests.cpp" />
+    <ClCompile Include="fatx_folder_tests.cpp" />
+    <ClCompile Include="fatx_import_tests.cpp" />
+    <ClCompile Include="fatx_edit_tests.cpp" />
+    <ClCompile Include="local_folder_tests.cpp" />
+    <ClCompile Include="drive_survey_tests.cpp" />
+    <ClCompile Include="xbox_hdd_format_tests.cpp" />
+    <ClCompile Include="stock_layout_tests.cpp" />
+    <ClCompile Include="job_runner_tests.cpp" />
+    <ClCompile Include="fatx_pane_tests.cpp" />
+    <ClCompile Include="platform_tests.cpp" />
+    <ClCompile Include="..\src\partition.cpp" />
+    <ClCompile Include="..\src\partition_format.cpp" />
+    <ClCompile Include="..\src\partition_status.cpp" />
+    <ClCompile Include="..\src\typed_number.cpp" />
+    <ClCompile Include="..\src\fatx_check_report.cpp" />
+    <ClCompile Include="..\src\partition_table_changes.cpp" />
+    <ClCompile Include="..\src\filesystem_cache.cpp" />
+    <ClCompile Include="..\src\settings.cpp" />
+    <ClCompile Include="..\src\partition_table_session.cpp" />
+    <ClCompile Include="..\src\drive_selection.cpp" />
+    <ClCompile Include="..\src\fatx_check.cpp" />
+    <ClCompile Include="..\src\fatx_format.cpp" />
+    <ClCompile Include="..\src\fatx_resize.cpp" />
+    <ClCompile Include="..\tools\fatxtool\fatx_writer.cpp" />
+    <ClCompile Include="..\tools\fatxtool\fatx_recluster.cpp" />
+    <ClCompile Include="..\tools\fatxtool\fatx_trim.cpp" />
+    <ClCompile Include="..\tools\fatxtool\physical_disk_windows.cpp" />
+    <ClCompile Include="..\tools\fatxtool\platform_windows.cpp" />
+    <ClCompile Include="..\tools\fatxtool\pc_image.cpp" />
+    <ClCompile Include="..\tools\fatxtool\fatx_folder.cpp" />
+    <ClCompile Include="..\tools\fatxtool\fatx_import.cpp" />
+    <ClCompile Include="..\tools\fatxtool\fatx_edit.cpp" />
+    <ClCompile Include="..\tools\fatxgui\local_folder.cpp" />
+    <ClCompile Include="..\tools\fatxgui\drive_survey.cpp" />
+    <ClCompile Include="..\tools\fatxgui\drive_survey_windows.cpp" />
+    <ClCompile Include="..\tools\fatxtool\xbox_hdd_format.cpp" />
+    <ClCompile Include="..\tools\fatxgui\text.cpp" />
+    <ClCompile Include="..\tools\fatxgui\file_preview.cpp" />
+    <ClCompile Include="..\tools\fatxgui\browser_pane.cpp" />
+    <ClCompile Include="..\tools\fatxgui\stock_layout.cpp" />
+    <ClCompile Include="..\tools\fatxgui\job_runner.cpp" />
+    <ClCompile Include="..\tools\fatxgui\fatx_pane.cpp" />
+    <ClCompile Include="..\tools\fatxgui\workspace.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\src\partition.hpp" />
+    <ClInclude Include="..\src\partition_format.h" />
+    <ClInclude Include="..\src\partition_status.h" />
+    <ClInclude Include="..\src\typed_number.h" />
+    <ClInclude Include="..\src\fatx_check_report.h" />
+    <ClInclude Include="..\src\partition_table_changes.h" />
+    <ClInclude Include="..\src\filesystem_cache.h" />
+    <ClInclude Include="..\src\settings.h" />
+    <ClInclude Include="..\src\partition_table_session.h" />
+    <ClInclude Include="..\src\partition_set.h" />
+    <ClInclude Include="..\src\drive_selection.h" />
+    <ClInclude Include="..\src\partition_usage.h" />
+    <ClInclude Include="test_images.hpp" />
+    <ClInclude Include="test_platform.hpp" />
+    <ClInclude Include="..\tools\fatxtool\platform.hpp" />
+    <ClInclude Include="..\src\fatx_check.hpp" />
+    <ClInclude Include="..\src\fatx_resize.hpp" />
+    <ClInclude Include="..\tools\fatxtool\fatx_writer.hpp" />
+    <ClInclude Include="..\tools\fatxtool\fatx_folder.hpp" />
+    <ClInclude Include="..\tools\fatxtool\fatx_import.hpp" />
+    <ClInclude Include="..\tools\fatxtool\fatx_edit.hpp" />
+    <ClInclude Include="..\tools\fatxtool\fatx_recluster.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <!-- Google Test from NuGet (packages.config, restored into tests\packages):
+       include path, gtest.lib and gtest_main.lib (which has main). The paths
+       are written out in full: Visual Studio's NuGet support reads them as
+       they are and won't load the project if they go through a property. -->
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="packages\Microsoft.googletest.v140.windesktop.msvcstl.static.rt-dyn.1.8.1.7\build\native\Microsoft.googletest.v140.windesktop.msvcstl.static.rt-dyn.targets" Condition="Exists('packages\Microsoft.googletest.v140.windesktop.msvcstl.static.rt-dyn.1.8.1.7\build\native\Microsoft.googletest.v140.windesktop.msvcstl.static.rt-dyn.targets')" />
+  </ImportGroup>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('packages\Microsoft.googletest.v140.windesktop.msvcstl.static.rt-dyn.1.8.1.7\build\native\Microsoft.googletest.v140.windesktop.msvcstl.static.rt-dyn.targets')" Text="Google Test is missing: restore the NuGet packages (Visual Studio does it on build, or run tests\run_tests.bat)." />
+  </Target>
+</Project>

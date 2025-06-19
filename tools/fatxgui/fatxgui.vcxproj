@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{E344EBF1-B95A-4C7B-BD55-1AEA0D0B8430}</ProjectGuid>
+    <RootNamespace>fatxgui</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(MSBuildThisFileDirectory)build\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)build\$(Configuration)\obj\</IntDir>
+    <TargetName>fatxgui</TargetName>
+    <!-- src\ and fatxtool\ go after the SDK, so src\winioctl.h (the Xbox one)
+         never replaces the Windows header -->
+    <IncludePath>$(IncludePath);$(MSBuildThisFileDirectory)..\..\src;$(MSBuildThisFileDirectory)..\fatxtool</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- Static CRT: one exe, nothing to install -->
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="win_controls.cpp" />
+    <ClCompile Include="modal_dialog.cpp" />
+    <ClCompile Include="drive_dialog.cpp" />
+    <ClCompile Include="drive_choice.cpp" />
+    <ClCompile Include="new_image_dialog.cpp" />
+    <ClCompile Include="resize_dialog.cpp" />
+    <ClCompile Include="name_dialog.cpp" />
+    <ClCompile Include="name_rules.cpp" />
+    <ClCompile Include="message_boxes.cpp" />
+    <ClCompile Include="progress_window.cpp" />
+    <ClCompile Include="log_view.cpp" />
+    <ClCompile Include="disk_map.cpp" />
+    <ClCompile Include="partition_list.cpp" />
+    <ClCompile Include="partition_actions.cpp" />
+    <ClCompile Include="part_actions.cpp" />
+    <ClCompile Include="banner.cpp" />
+    <ClCompile Include="pane_view.cpp" />
+    <ClCompile Include="main_window.cpp" />
+    <ClCompile Include="browser_actions.cpp" />
+    <ClCompile Include="browser_rules.cpp" />
+    <ClCompile Include="browser_pane.cpp" />
+    <ClCompile Include="file_preview.cpp" />
+    <ClCompile Include="view_dialog.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="text.cpp" />
+    <ClCompile Include="activity_log.cpp" />
+    <ClCompile Include="job_runner.cpp" />
+    <ClCompile Include="workspace.cpp" />
+    <ClCompile Include="stock_layout.cpp" />
+    <ClCompile Include="dialogs.cpp" />
+    <ClCompile Include="windows_shell.cpp" />
+    <ClCompile Include="open_commands.cpp" />
+    <ClCompile Include="check_commands.cpp" />
+    <ClCompile Include="resize_commands.cpp" />
+    <ClCompile Include="recluster_commands.cpp" />
+    <ClCompile Include="trim_commands.cpp" />
+    <ClCompile Include="make_image_command.cpp" />
+    <ClCompile Include="selected_panel.cpp" />
+    <ClCompile Include="file_browser.cpp" />
+    <ClCompile Include="local_folder.cpp" />
+    <ClCompile Include="drive_survey.cpp" />
+    <ClCompile Include="drive_survey_windows.cpp" />
+    <ClCompile Include="format_drive_command.cpp" />
+    <ClCompile Include="format_xbox_command.cpp" />
+    <ClCompile Include="..\fatxtool\xbox_hdd_format.cpp" />
+    <ClCompile Include="local_pane.cpp" />
+    <ClCompile Include="fatx_pane.cpp" />
+    <ClCompile Include="extract_command.cpp" />
+    <ClCompile Include="import_command.cpp" />
+    <ClCompile Include="edit_commands.cpp" />
+    <ClCompile Include="..\fatxtool\pc_image.cpp" />
+    <ClCompile Include="..\fatxtool\fatx_writer.cpp" />
+    <ClCompile Include="..\fatxtool\fatx_recluster.cpp" />
+    <ClCompile Include="..\fatxtool\fatx_trim.cpp" />
+    <ClCompile Include="..\fatxtool\physical_disk_windows.cpp" />
+    <ClCompile Include="..\fatxtool\platform_windows.cpp" />
+    <ClCompile Include="..\fatxtool\fatx_folder.cpp" />
+    <ClCompile Include="..\fatxtool\fatx_import.cpp" />
+    <ClCompile Include="..\fatxtool\fatx_edit.cpp" />
+    <ClCompile Include="..\..\src\fatx_check.cpp" />
+    <ClCompile Include="..\..\src\fatx_format.cpp" />
+    <ClCompile Include="..\..\src\fatx_resize.cpp" />
+    <ClCompile Include="..\..\src\partition.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="win_controls.hpp" />
+    <ClInclude Include="modal_dialog.hpp" />
+    <ClInclude Include="drive_dialog.hpp" />
+    <ClInclude Include="drive_choice.hpp" />
+    <ClInclude Include="new_image_dialog.hpp" />
+    <ClInclude Include="resize_dialog.hpp" />
+    <ClInclude Include="name_dialog.hpp" />
+    <ClInclude Include="name_rules.hpp" />
+    <ClInclude Include="message_boxes.hpp" />
+    <ClInclude Include="progress_window.hpp" />
+    <ClInclude Include="log_view.hpp" />
+    <ClInclude Include="disk_map.hpp" />
+    <ClInclude Include="partition_list.hpp" />
+    <ClInclude Include="partition_actions.hpp" />
+    <ClInclude Include="part_actions.hpp" />
+    <ClInclude Include="banner.hpp" />
+    <ClInclude Include="pane_view.hpp" />
+    <ClInclude Include="main_window.hpp" />
+    <ClInclude Include="selected_panel.hpp" />
+    <ClInclude Include="browser_pane.hpp" />
+    <ClInclude Include="tone.hpp" />
+    <ClInclude Include="xbox_layouts.hpp" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="browser_actions.hpp" />
+    <ClInclude Include="browser_rules.hpp" />
+    <ClInclude Include="file_preview.hpp" />
+    <ClInclude Include="view_dialog.hpp" />
+    <ClInclude Include="text.hpp" />
+    <ClInclude Include="activity_log.hpp" />
+    <ClInclude Include="job_runner.hpp" />
+    <ClInclude Include="workspace.hpp" />
+    <ClInclude Include="stock_layout.hpp" />
+    <ClInclude Include="dialogs.hpp" />
+    <ClInclude Include="windows_shell.hpp" />
+    <ClInclude Include="commands.hpp" />
+    <ClInclude Include="partition_work.hpp" />
+    <ClInclude Include="file_browser.hpp" />
+    <ClInclude Include="local_folder.hpp" />
+    <ClInclude Include="drive_survey.hpp" />
+    <ClInclude Include="..\fatxtool\xbox_hdd_format.hpp" />
+    <ClInclude Include="local_pane.hpp" />
+    <ClInclude Include="fatx_pane.hpp" />
+    <ClInclude Include="..\fatxtool\pc_image.hpp" />
+    <ClInclude Include="..\fatxtool\platform.hpp" />
+    <ClInclude Include="..\fatxtool\fatx_folder.hpp" />
+    <ClInclude Include="..\fatxtool\fatx_import.hpp" />
+    <ClInclude Include="..\fatxtool\fatx_edit.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="fatxgui.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

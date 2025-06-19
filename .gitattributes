@@ -1,0 +1,4 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+# Shell scripts keep LF, also in a Windows checkout copied to Linux
+*.sh text eol=lf
