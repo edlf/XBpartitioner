@@ -17,6 +17,7 @@
 #include <fstream>
 #include <mutex>
 #include <set>
+#include <sstream>
 
 namespace fatxgui
 {
@@ -129,7 +130,7 @@ std::string device_name(const std::string &source)
     return error ? std::string() : real.filename().string();
 }
 
-// The octal escapes /proc/mounts uses for spaces and the like
+// The octal escapes /proc/self/mountinfo uses for spaces and the like
 std::string unescaped(const std::string &text)
 {
     std::string out;
@@ -144,6 +145,57 @@ std::string unescaped(const std::string &text)
         out += text[i];
     }
     return out;
+}
+
+struct Mount
+{
+    std::string device_number; // "8:1"; btrfs has one of its own, no device's
+    std::string source;        // "/dev/sdb1", but "/dev/root" on some systems, which may not exist
+    std::string place;         // "/mnt (ext4)"
+};
+
+// A line of /proc/self/mountinfo:
+// 36 35 8:17 / /mnt rw,noatime shared:1 - ext4 /dev/sdb1 rw
+// with any number of fields before the "-"
+Mount parse_mount(const std::string &line)
+{
+    Mount mount;
+    std::istringstream fields(line);
+    std::string id, parent, root, target, type;
+    fields >> id >> parent >> mount.device_number >> root >> target;
+    std::string field;
+    while (fields >> field && field != "-")
+    {
+    }
+    fields >> type >> mount.source;
+    mount.place = unescaped(target) + " (" + type + ")";
+    return mount;
+}
+
+// "sdb1" for "8:17"; "" if no device has that number
+std::string numbered_device_name(const std::string &device_number)
+{
+    std::error_code error;
+    const fs::path real = fs::canonical(fs::path("/sys/dev/block") / device_number, error);
+    return error ? std::string() : real.filename().string();
+}
+
+// Where these devices are mounted, each place once
+std::vector<std::string> mount_places(const std::set<std::string> &devices)
+{
+    std::vector<std::string> places;
+    std::ifstream mounts("/proc/self/mountinfo");
+    std::string line;
+    while (std::getline(mounts, line))
+    {
+        const Mount mount = parse_mount(line);
+        const bool on_devices = devices.count(device_name(mount.source)) != 0 || devices.count(numbered_device_name(mount.device_number)) != 0;
+        if (on_devices && std::find(places.begin(), places.end(), mount.place) == places.end())
+        {
+            places.push_back(mount.place);
+        }
+    }
+    return places;
 }
 
 } // namespace
@@ -217,21 +269,8 @@ std::string mounted_volumes_on(int number)
         add_holders(name, &names);
     }
 
-    std::vector<std::string> places;
-    std::ifstream mounts("/proc/self/mounts");
+    std::vector<std::string> places = mount_places(names);
     std::string line;
-    while (std::getline(mounts, line))
-    {
-        char source[4096], target[4096], type[256];
-        if (sscanf(line.c_str(), "%4095s %4095s %255s", source, target, type) == 3 && names.count(device_name(source)) != 0)
-        {
-            const std::string place = unescaped(target) + " (" + type + ")";
-            if (std::find(places.begin(), places.end(), place) == places.end())
-            {
-                places.push_back(place);
-            }
-        }
-    }
     std::ifstream swaps("/proc/swaps");
     std::getline(swaps, line); // The column names
     while (std::getline(swaps, line))
